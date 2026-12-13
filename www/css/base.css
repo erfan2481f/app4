@@ -1,0 +1,122 @@
+/* ژرفا — پایه: سیستم رنگ، تایپوگرافی، چیدمان */
+:root {
+  --bg: #020b18;
+  --bg2: #041a33;
+  --bg3: #06284a;
+  --ink: #e8f7ff;
+  --ink2: #c4e3f3;
+  --muted: #8db1c7;
+  --dim: #5f8299;
+  --aqua: #3ee6d8;
+  --aqua2: #1fb2d6;
+  --teal: #0e8aa8;
+  --pearl: #f6efe2;
+  --sun: #ffd27a;
+  --coral: #ff8a7a;
+  --violet: #a594ff;
+  --green: #7dffb0;
+  --glass: rgba(12, 46, 78, 0.46);
+  --glass-strong: rgba(8, 32, 58, 0.82);
+  --glass-hi: rgba(160, 230, 255, 0.07);
+  --line: rgba(160, 230, 255, 0.13);
+  --line2: rgba(160, 230, 255, 0.24);
+  --r-xs: 10px;
+  --r-sm: 14px;
+  --r: 20px;
+  --r-lg: 26px;
+  --gap: 12px;
+  --pad: 16px;
+  --shadow: 0 12px 32px rgba(0, 4, 14, 0.38);
+  --shadow-s: 0 6px 16px rgba(0, 4, 14, 0.3);
+  --glow: 0 0 26px rgba(62, 230, 216, 0.35);
+  --grad-aqua: linear-gradient(135deg, #46f0dc 0%, #22b8dc 55%, #2a7fe0 100%);
+  --grad-sun: linear-gradient(135deg, #ffe39b 0%, #ffbf6b 100%);
+  --grad-deep: linear-gradient(160deg, #0b3c66 0%, #06213f 60%, #041427 100%);
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --nav-h: 66px;
+  --font: "Vazirmatn", "Noto Sans Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+img { display: block; max-width: 100%; -webkit-user-drag: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+b, strong { font-weight: 800; }
+small { font-size: 12px; }
+
+#app { position: fixed; inset: 0; overflow: hidden; background: var(--bg); }
+
+.screen {
+  position: absolute; inset: 0;
+  display: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+.screen.active { display: block; animation: screenIn .38s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes screenIn { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+
+.full-cv, .bg-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.full-cv { touch-action: none; }
+.bg-cv { pointer-events: none; }
+
+.scroll {
+  position: absolute; inset: 0;
+  overflow-x: hidden; overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: calc(var(--sat) + 14px) calc(var(--pad) + var(--sar)) calc(var(--nav-h) + var(--sab) + 28px) calc(var(--pad) + var(--sal));
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar { display: none; }
+.scroll * { touch-action: pan-y; }
+.screen.full .scroll { padding-bottom: calc(var(--sab) + 28px); }
+.scroll.with-top { padding-top: calc(var(--sat) + 70px); }
+
+.row { display: flex; align-items: center; }
+.col { display: flex; flex-direction: column; }
+.gap { gap: var(--gap); }
+.gap-s { gap: 8px; }
+.grow { flex: 1; }
+.w100 { width: 100%; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.hidden { display: none !important; }
+.mt { margin-top: var(--gap); }
+.mt2 { margin-top: 22px; }
+.sp { flex: 1; }
+
+.section-title {
+  display: flex; align-items: center; gap: 8px;
+  margin: 22px 4px 10px;
+  font-size: 14px; font-weight: 800; color: var(--ink2);
+  letter-spacing: -0.2px;
+}
+.section-title .ic { width: 18px; height: 18px; color: var(--aqua); }
+.section-title .link { margin-inline-start: auto; font-size: 13px; font-weight: 700; color: var(--aqua); min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+
+.ic { width: 22px; height: 22px; flex: none; display: inline-block; vertical-align: middle; }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen.active { animation: none; }
+}
+body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#020b18">
+<meta name="format-detection" content="telephone=no">
+<title>ژرفا</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/screens.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- شروع (لمس کاربر برای فعال‌سازی صدا) -->
+  <section id="s-start" class="screen full active">
+    <canvas id="start-cv" class="full-cv"></canvas>
+    <div class="start-ui">
+      <div class="logo">
+        <div class="logo-orb"><i></i></div>
+        <h1>ژرفا</h1>
+        <p>نفس بکش · فرو برو · اقیانوس را کشف کن</p>
+      </div>
+      <button id="start-btn" class="start-btn" type="button"><span>شروع</span></button>
+      <div class="start-hint">با هدفون، اقیانوس نزدیک‌تر است</div>
+    </div>
+  </section>
+
+  <!-- خانه -->
+  <section id="s-home" class="screen tab">
+    <canvas id="home-cv" class="bg-cv"></canvas>
+    <div class="scroll" id="home-scroll"></div>
+  </section>
+
+  <!-- میکسر -->
+  <section id="s-mixer" class="screen tab">
+    <div class="mixer-bg"></div>
+    <div class="scroll" id="mixer-scroll"></div>
+  </section>
+
+  <!-- آکواریوم -->
+  <section id="s-aqua" class="screen tab">
+    <canvas id="aqua-cv" class="full-cv"></canvas>
+    <div class="aqua-top">
+      <div class="aqua-title"><b>آکواریوم من</b><span>روی هر موجود بزن تا بشناسی‌اش</span></div>
+      <div class="row gap-s"><div class="chip glass" id="aqua-count"></div><div class="chip glass" id="aqua-pearls"></div></div>
+    </div>
+    <div class="aqua-actions">
+      <button class="fab glass" id="aqua-feed" type="button"><i data-ic="feed"></i><span>غذا</span></button>
+      <button class="fab glass" id="aqua-shop" type="button"><i data-ic="bag"></i><span>صدف‌فروشی</span></button>
+      <button class="fab glass" id="aqua-book" type="button"><i data-ic="book"></i><span>دانشنامه</span></button>
+    </div>
+  </section>
+
+  <!-- پروفایل -->
+  <section id="s-profile" class="screen tab">
+    <div class="profile-bg"></div>
+    <div class="scroll" id="profile-scroll"></div>
+  </section>
+
+  <!-- غواصی -->
+  <section id="s-dive" class="screen full"></section>
+
+  <!-- جزر و مد امروز -->
+  <section id="s-daily" class="screen full">
+    <canvas id="daily-cv" class="bg-cv"></canvas>
+    <header class="topbar"><button class="icon-btn glass" data-back type="button" aria-label="بازگشت"><i data-ic="back"></i></button><h2>جزر و مدِ امروز</h2><span class="tb-sp"></span></header>
+    <div class="scroll with-top" id="daily-body"></div>
+  </section>
+
+  <!-- چنگ موج -->
+  <section id="s-harp" class="screen full">
+    <canvas id="harp-cv" class="full-cv"></canvas>
+    <header class="topbar overlay"><button class="icon-btn glass" data-back type="button" aria-label="بازگشت"><i data-ic="back"></i></button><h2>چنگ موج</h2><span class="chip glass"><i data-ic="note"></i><b id="harp-count">۰</b></span></header>
+    <div class="harp-bottom">
+      <div id="harp-scales" class="chip-row"></div>
+      <button id="harp-auto" class="chip glass auto-chip" type="button"><i data-ic="sparkle"></i>موج خودکار</button>
+    </div>
+  </section>
+
+  <!-- دانشنامه -->
+  <section id="s-book" class="screen full">
+    <div class="profile-bg"></div>
+    <header class="topbar"><button class="icon-btn glass" data-back type="button" aria-label="بازگشت"><i data-ic="back"></i></button><h2>دانشنامه‌ی ژرفا</h2><span class="tb-sp"></span></header>
+    <div class="scroll with-top" id="book-body"></div>
+  </section>
+
+  <!-- نشان‌ها -->
+  <section id="s-ach" class="screen full">
+    <div class="profile-bg"></div>
+    <header class="topbar"><button class="icon-btn glass" data-back type="button" aria-label="بازگشت"><i data-ic="back"></i></button><h2>نشان‌ها</h2><span class="tb-sp"></span></header>
+    <div class="scroll with-top" id="ach-body"></div>
+  </section>
+
+  <!-- تنظیمات -->
+  <section id="s-settings" class="screen full">
+    <div class="profile-bg"></div>
+    <header class="topbar"><button class="icon-btn glass" data-back type="button" aria-label="بازگشت"><i data-ic="back"></i></button><h2>تنظیمات</h2><span class="tb-sp"></span></header>
+    <div class="scroll with-top" id="settings-body"></div>
+  </section>
+
+  <!-- آموزش تعاملی -->
+  <section id="s-tut" class="screen full">
+    <canvas id="tut-cv" class="full-cv"></canvas>
+    <div class="tut-ui">
+      <div class="tut-top"><div class="tut-dots" id="tut-dots"></div><button class="btn btn-text" id="tut-skip" type="button">رد کردن</button></div>
+      <div class="tut-card glass" id="tut-card"><small id="tut-step"></small><b id="tut-title"></b><p id="tut-text"></p></div>
+    </div>
+  </section>
+
+  <nav id="nav" class="nav hidden">
+    <button type="button" data-go="home"><i data-ic="home"></i><span>خانه</span></button>
+    <button type="button" data-go="mixer"><i data-ic="sliders"></i><span>میکسر</span></button>
+    <button type="button" data-go="dive-setup" class="nav-dive" aria-label="شیرجه"><i data-ic="mask"></i></button>
+    <button type="button" data-go="aqua"><i data-ic="fish"></i><span>آکواریوم</span></button>
+    <button type="button" data-go="profile"><i data-ic="user"></i><span>پروفایل</span></button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toasts"></div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/soundscape.js"></script>
+<script src="js/creatures-data.js"></script>
+<script src="js/creatures-draw.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/dive-logic.js"></script>
+<script src="js/dive.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/aquarium.js"></script>
+<script src="js/harp.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens.js"></script>
+<script src="js/mixer.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
